@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Личный сайт (((( — создание сайтов под ключ: лендинги, портфолио и промо-сайты. Вёрстка, JavaScript, анимации и адаптив. Заказ через Telegram.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f7f5ef">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="(((( — создание сайтов под ключ">
+  <meta property="og:description" content="Создаю сайты, которые запоминают: дизайн, чистый код и аккуратная реализация под ключ.">
+  <meta property="og:site_name" content="((((">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="(((( — создание сайтов под ключ">
+  <meta name="twitter:description" content="Создаю сайты, которые запоминают: дизайн, чистый код и аккуратная реализация под ключ.">
+
+  <title>(((( — создание сайтов под ключ</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f7f5ef'/%3E%3Cpath d='M24 20%2014%2032l10%2012M40%2020l10%2012-10%2012' fill='none' stroke='%23007c7c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2300d8d8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="preload" href="assets/fonts/playfair-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    window.__siteFallback = function () {
+      document.documentElement.classList.remove('js');
+      document.documentElement.classList.add('no-js');
+    };
+    window.__siteFallbackTimer = window.setTimeout(function () {
+      if (!window.__siteReady) {
+        window.__siteFallback();
+      }
+    }, 5000);
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <div class="background" aria-hidden="true">
+    <div class="aurora aurora--violet"></div>
+    <div class="aurora aurora--cyan"></div>
+    <div class="aurora aurora--pink"></div>
+    <div class="grid-plane"></div>
+    <canvas class="background__canvas" id="particle-canvas"></canvas>
+    <div class="noise"></div>
+    <div class="background__vignette"></div>
+  </div>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-telegram" viewBox="0 0 24 24">
+      <path d="M21.5 4.3a1.25 1.25 0 0 0-1.3-.2L2.95 10.86c-1 .38-.98 1.8.03 2.13l4.3 1.44 1.64 5.06c.29.9 1.42 1.1 2 .38l2.28-2.85 4.32 3.16c.66.48 1.6.12 1.78-.68l2.84-13.7c.1-.5-.01-.96-.44-1.5ZM5.1 12.1l12.5-5.7c.43-.2.82.3.47.6l-8.86 7.8a1 1 0 0 0-.32.65l-.23 2.32-1.03-3.14a1 1 0 0 0-.64-.63l-2.02-.68c-.51-.17-.46-.9.13-1.22Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5m0 0-6 6m6-6 6 6"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14m0 0 6-6m-6 6-6-6"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 4l-4 16"/>
+    </symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="3"/>
+      <path d="M3 9h18M8.5 9v11M8.5 13H21"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13.2 2.5 4.9 13.3c-.33.43-.02 1.05.52 1.05H11l-1 7.15 8.3-10.8c.33-.43.02-1.05-.52-1.05H12l1.2-7.15Z"/>
+    </symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24">
+      <path d="M12 3.2c.5 3.3 1.9 4.7 5.2 5.2-3.3.5-4.7 1.9-5.2 5.2-.5-3.3-1.9-4.7-5.2-5.2 3.3-.5 4.7-1.9 5.2-5.2ZM18.6 14.2c.25 1.65.95 2.35 2.6 2.6-1.65.25-2.35.95-2.6 2.6-.25-1.65-.95-2.35-2.6-2.6 1.65-.25 2.35-.95 2.6-2.6ZM5.2 15.1c.2 1.3.75 1.85 2.05 2.05-1.3.2-1.85.75-2.05 2.05-.2-1.3-.75-1.85-2.05-2.05 1.3-.2 1.85-.75 2.05-2.05Z"/>
+    </symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24">
+      <path d="m14.8 6.4 2.8 2.8M4.8 19.2l6.4-6.4M14 3.8l6.2 6.2-8.4 8.4a2.2 2.2 0 0 1-3.1 0l-3.1-3.1a2.2 2.2 0 0 1 0-3.1L14 3.8Z"/>
+      <path d="M7.8 8.7 5.4 6.3 6.8 4.9l2.4 2.4"/>
+    </symbol>
+    <symbol id="i-responsive" viewBox="0 0 24 24">
+      <rect x="2.5" y="4" width="13" height="10" rx="2"/>
+      <path d="M6 18h6M9 14v4"/>
+      <rect x="16" y="9" width="5.5" height="11" rx="1.5"/>
+    </symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24">
+      <path d="M4.2 17a8 8 0 1 1 15.6 0"/>
+      <path d="m12 14 4.2-4.2M6.5 17h11"/>
+      <circle cx="12" cy="14" r="1.4"/>
+    </symbol>
+    <symbol id="i-accessibility" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="7.2" r="1.2" fill="currentColor" stroke="none"/>
+      <path d="M7.5 10.2c3 .7 6 .7 9 0M12 9v5m0 0-2.8 3.5M12 14l2.8 3.5"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L4 20l.9-4.4A8.5 8.5 0 1 1 21 11.5Z"/>
+      <path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/>
+    </symbol>
+    <symbol id="i-document" viewBox="0 0 24 24">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
+      <path d="M14 3v5h5M9 13h6M9 17h4"/>
+    </symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24">
+      <path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2c.9-.9.9-2.3 0-3.2-.9-.9-2.3-.9-3 .2Z"/>
+      <path d="M9 18c-1.5-2.5-1-6.6 1.5-9.1C13.4 6 17.4 4.5 21 4c-.4 3.6-1.9 7.6-4.9 10.5-2.5 2.5-6.6 3-9.1 1.5Z"/>
+      <circle cx="15" cy="9" r="1.6"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path d="M9 5v14M15 5v14"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="m8 5 11 7-11 7V5Z"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#home" aria-label="(((( — на главную">
+        <span class="brand__bracket" aria-hidden="true">&lt;</span><span class="brand__name">((((</span><span class="brand__bracket" aria-hidden="true">/&gt;</span>
+      </a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a class="nav__link" href="#home" data-index="01">Главная</a></li>
+          <li><a class="nav__link" href="#about" data-index="02">Обо мне</a></li>
+          <li><a class="nav__link" href="#skills" data-index="03">Навыки</a></li>
+          <li><a class="nav__link" href="#portfolio" data-index="04">Работы</a></li>
+          <li><a class="nav__link" href="#order" data-index="05">Заказать</a></li>
+        </ul>
+        <div class="nav__mobile-footer">
+          <a class="btn btn--primary nav__cta" href="https://t.me/Hatte_all" target="_blank" rel="noopener noreferrer" data-telegram>
+            <span>Написать в Telegram</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+            <span class="visually-hidden"> (откроется в новой вкладке)</span>
+          </a>
+          <p class="nav__status"><span class="status-dot" aria-hidden="true"></span>Открыт к заказам</p>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <a class="btn btn--small btn--telegram header__telegram" href="https://t.me/Hatte_all" target="_blank" rel="noopener noreferrer" data-telegram>
+          <svg class="icon icon--filled" aria-hidden="true" focusable="false"><use href="#i-telegram"></use></svg>
+          <span>Telegram</span>
+          <span class="visually-hidden"> (откроется в новой вкладке)</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть меню">
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+          <span class="menu-toggle__line" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <nav class="header__fallback" aria-label="Навигация без JavaScript">
+        <a href="#home">Главная</a>
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#portfolio">Работы</a>
+        <a href="#order">Заказать</a>
+        <a href="#contacts">Контакты</a>
+        <a class="header__fallback-telegram" href="https://t.me/Hatte_all" target="_blank" rel="noopener noreferrer" data-telegram>Telegram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content" data-stagger>
+          <div class="hero__badge" data-reveal>
+            <span class="status-badge">
+              <span class="status-badge__dot" aria-hidden="true"></span>
+              Открыт к заказам
+            </span>
+          </div>
+
+          <p class="hero__kicker" data-reveal>Привет, я <span class="hero__name">((((</span></p>
+
+          <h1 class="hero__title" id="hero-title" data-reveal>
+            <span class="visually-hidden">Создаю сайты, которые запоминают.</span>
+            <span class="hero__title-visual" aria-hidden="true">
+              <span class="hero__line glitch" data-text="СОЗДАЮ САЙТЫ,">СОЗДАЮ САЙТЫ,</span>
+              <span class="hero__line hero__line--gradient glitch" data-text="КОТОРЫЕ">КОТОРЫЕ</span>
+              <span class="hero__line hero__line--gradient glitch" data-text="ЗАПОМИНАЮТ.">ЗАПОМИНАЮТ.</span>
+            </span>
+          </h1>
+
+          <p class="hero__typed" data-reveal>
+            <span class="hero__typed-label">Создаю</span>
+            <span class="typewriter-wrap" aria-hidden="true">
+              <span class="typewriter" id="typewriter" data-words="лендинги,портфолио,промо-сайты">лендинги</span><span class="typewriter__caret"></span>
+            </span>
+            <span class="typewriter__fallback" aria-hidden="true">лендинги, портфолио, промо-сайты</span>
+            <span class="visually-hidden">Лендинги, портфолио и промо-сайты.</span>
+          </p>
+
+          <p class="hero__lead" data-reveal>Собираю сайты под ключ: от первого наброска до публикации. Чистый код, живая типографика и внимание к деталям — на любом экране.</p>
+
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary magnetic" href="https://t.me/Hatte_all" target="_blank" rel="noopener noreferrer" data-telegram data-magnetic>
+              <span>Заказать сайт</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+              <span class="visually-hidden"> (откроется в новой вкладке)</span>
+            </a>
+            <a class="btn btn--ghost magnetic" href="#portfolio" data-magnetic>
+              <span>Смотреть работы</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
+            </a>
+          </div>
+
+          <ul class="hero__stack" aria-label="Технологии" data-reveal>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JS</li>
+            <li>Адаптив</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-reveal aria-hidden="true">
+          <div class="hero__visual-glow" aria-hidden="true"></div>
+          <div class="hero__visual-inner" data-parallax="0.045">
+            <div class="browser-stage" data-tilt>
+              <div class="browser" aria-hidden="true">
+                <div class="browser__bar">
+                  <span class="browser__dots"><i></i><i></i><i></i></span>
+                  <span class="browser__address">
+                    <svg class="icon browser__lock" focusable="false"><use href="#i-lock"></use></svg>
+                    <span>index.html</span>
+                  </span>
+                  <span class="browser__live"><i></i>готово</span>
+                </div>
+                <div class="browser__viewport">
+                  <div class="code">
+                    <div class="code__line"><span class="code__num">01</span><span class="code__txt"><span class="token-tag">&lt;main</span> <span class="token-attr">class</span><span class="token-punct">=</span><span class="token-string">"site"</span><span class="token-tag">&gt;</span></span></div>
+                    <div class="code__line"><span class="code__num">02</span><span class="code__txt">  <span class="token-tag">&lt;h1&gt;</span>((((<span class="token-tag">&lt;/h1&gt;</span></span></div>
+                    <div class="code__line"><span class="code__num">03</span><span class="code__txt">  <span class="token-tag">&lt;p</span> <span class="token-attr">class</span><span class="token-punct">=</span><span class="token-string">"lead"</span><span class="token-tag">&gt;</span></span></div>
+                    <div class="code__line"><span class="code__num">04</span><span class="code__txt">    Создаю сайты,</span></div>
+                    <div class="code__line"><span class="code__num">05</span><span class="code__txt">    которые запоминают.</span></div>
+                    <div class="code__line"><span class="code__num">06</span><span class="code__txt">  <span class="token-tag">&lt;/p&gt;</span></span></div>
+                    <div class="code__line"><span class="code__num">07</span><span class="code__txt">  <span class="token-tag">&lt;a</span> <span class="token-attr">href</span><span class="token-punct">=</span><span class="token-string">"#order"</span><span class="token-tag">&gt;</span></span></div>
+                    <div class="code__line"><span class="code__num">08</span><span class="code__txt">    Заказать <span class="token-tag">&lt;/a&gt;</span></span></div>
+                    <div class="code__line"><span class="code__num">09</span><span class="code__txt"><span class="token-tag">&lt;/main&gt;</span></span></div>
+                  </div>
+                  <span class="code__aurora"></span>
+                </div>
+                <div class="browser__footer">
+                  <span>HTML <i>·</i> CSS <i>·</i> JS</span>
+                  <span class="browser__footer-status"><i></i>без лишнего</span>
+                </div>
+              </div>
+
+              <div class="chip-wrap chip-wrap--one">
+                <span class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>чистый код</span>
+              </div>
+              <div class="chip-wrap chip-wrap--two">
+                <span class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-responsive"></use></svg>адаптив</span>
+              </div>
+              <div class="chip-wrap chip-wrap--three">
+                <span class="chip"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-sparkles"></use></svg>анимации</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Прокрутить к разделу «Обо мне»">
+        <span class="scroll-cue__label">Листай</span>
+        <span class="scroll-cue__track" aria-hidden="true"><span></span></span>
+      </a>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">01</span><span class="eyebrow__rule" aria-hidden="true"></span>Обо мне</p>
+            <h2 class="section-title" id="about-title">Сначала — смысл.<br><span class="text-gradient">Потом — код.</span></h2>
+          </div>
+          <p class="section-head__note">Сайт начинается не с картинки, а с задачи. Дальше — структура, дизайн и реализация, в которой всё на месте.</p>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__copy" data-reveal>
+            <p class="about__lead">Меня зовут ((((. Я собираю сайты под ключ: от идеи и структуры до дизайна, вёрстки и публикации.</p>
+            <p>Люблю, когда страница не просто выглядит современно, а быстро загружается, понятно работает и одинаково хорошо смотрится на телефоне и большом экране. Уделяю внимание сетке, типографике, анимациям и доступности: по сайту должно быть удобно ходить и мышкой, и с клавиатуры.</p>
+            <p>Пишу на чистом HTML, CSS и JavaScript — без тяжёлых конструкторов и случайных плагинов. Мне 15 лет, и я в начале пути: без громких цифр за спиной, зато с вниманием к деталям и открытостью к первым заказам.</p>
+
+            <ul class="about__flow" aria-label="Этапы работы">
+              <li>Идея</li>
+              <li>Дизайн</li>
+              <li>Код</li>
+              <li>Публикация</li>
+            </ul>
+          </div>
+
+          <aside class="about__aside" aria-label="Принципы работы">
+            <p class="about__aside-title" data-reveal>Мои принципы</p>
+            <ul class="principles" data-stagger>
+              <li class="principle" data-reveal>
+                <span class="principle__icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-code"></use></svg>
+                </span>
+                <div>
+                  <h3>Чистый код</h3>
+                  <p>Семантичная структура и CSS, который приятно поддерживать.</p>
+                </div>
+              </li>
+              <li class="principle" data-reveal>
+                <span class="principle__icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-responsive"></use></svg>
+                </span>
+                <div>
+                  <h3>Адаптив</h3>
+                  <p>Продумываю от 390 до 1440 px, а не просто сжимаю макет.</p>
+                </div>
+              </li>
+              <li class="principle" data-reveal>
+                <span class="principle__icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-gauge"></use></svg>
+                </span>
+                <div>
+                  <h3>Скорость</h3>
+                  <p>Вес, анимации и загрузка — в разумных пределах.</p>
+                </div>
+              </li>
+              <li class="principle" data-reveal>
+                <span class="principle__icon" aria-hidden="true">
+                  <svg class="icon" focusable="false"><use href="#i-accessibility"></use></svg>
+                </span>
+                <div>
+                  <h3>Доступность</h3>
+                  <p>Клавиатура, контраст и focus-visible — не бонус, а норма.</p>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+
+      <div class="marquee-block" data-reveal>
+        <div class="container marquee__head">
+          <p class="marquee__label">Технологии, с которыми я работаю</p>
+          <button class="marquee__toggle" type="button" aria-controls="marquee-track" aria-pressed="false">
+            <svg class="icon marquee__toggle-icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg>
+            <span class="marquee__toggle-label">Пауза</span>
+          </button>
+        </div>
+        <div class="marquee">
+          <div class="marquee__track" id="marquee-track">
+            <div class="marquee__group">
+              <span>HTML5</span><i aria-hidden="true"></i>
+              <span>CSS3</span><i aria-hidden="true"></i>
+              <span>JavaScript</span><i aria-hidden="true"></i>
+              <span>Canvas</span><i aria-hidden="true"></i>
+              <span>Git</span><i aria-hidden="true"></i>
+              <span>GitHub Pages</span><i aria-hidden="true"></i>
+              <span>Адаптив</span><i aria-hidden="true"></i>
+              <span>Доступность</span><i aria-hidden="true"></i>
+              <span>Figma</span><i aria-hidden="true"></i>
+            </div>
+            <div class="marquee__group" aria-hidden="true">
+              <span>HTML5</span><i></i>
+              <span>CSS3</span><i></i>
+              <span>JavaScript</span><i></i>
+              <span>Canvas</span><i></i>
+              <span>Git</span><i></i>
+              <span>GitHub Pages</span><i></i>
+              <span>Адаптив</span><i></i>
+              <span>Доступность</span><i></i>
+              <span>Figma</span><i></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">02</span><span class="eyebrow__rule" aria-hidden="true"></span>Навыки</p>
+            <h2 class="section-title" id="skills-title">Всё, что нужно,<br><span class="text-gradient">чтобы сайт жил.</span></h2>
+          </div>
+          <p class="section-head__note">Не коллекция галочек, а рабочий набор: от семантичной разметки до финальной оптимизации.</p>
+        </div>
+
+        <div class="skills-grid" data-stagger>
+          <article class="skill-card glow-card skill-card--wide" data-reveal>
+            <div class="skill-card__top">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-layout"></use></svg>
+              </span>
+              <span class="skill-card__num" aria-hidden="true">01</span>
+            </div>
+            <h3>Вёрстка</h3>
+            <p>Семантичная структура, уверенная сетка и адаптив без «поехавших» блоков. Сайт остаётся аккуратным на любом экране.</p>
+            <ul class="skill-card__tags" aria-label="Вёрстка — технологии">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Flexbox / Grid</li>
+              <li>Адаптив</li>
+              <li>Семантика</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glow-card" data-reveal>
+            <div class="skill-card__top">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-bolt"></use></svg>
+              </span>
+              <span class="skill-card__num" aria-hidden="true">02</span>
+            </div>
+            <h3>JavaScript</h3>
+            <p>Оживляю интерфейс: события, DOM, работа с API и Canvas. Пишу понятно, без лишних зависимостей.</p>
+            <ul class="skill-card__tags" aria-label="JavaScript — темы">
+              <li>ES6+</li>
+              <li>DOM</li>
+              <li>События</li>
+              <li>fetch / API</li>
+              <li>Canvas</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glow-card" data-reveal>
+            <div class="skill-card__top">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-sparkles"></use></svg>
+              </span>
+              <span class="skill-card__num" aria-hidden="true">03</span>
+            </div>
+            <h3>Анимации и UI</h3>
+            <p>Движение, которое помогает, а не мешает: появление блоков, микроинтеракции и внимание к деталям интерфейса.</p>
+            <ul class="skill-card__tags" aria-label="Анимации и UI — темы">
+              <li>CSS-анимации</li>
+              <li>scroll-reveal</li>
+              <li>Микроинтеракции</li>
+              <li>Figma</li>
+              <li>UI/UX</li>
+            </ul>
+          </article>
+
+          <article class="skill-card glow-card skill-card--wide" data-reveal>
+            <div class="skill-card__top">
+              <span class="skill-card__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-tools"></use></svg>
+              </span>
+              <span class="skill-card__num" aria-hidden="true">04</span>
+            </div>
+            <h3>Инструменты</h3>
+            <p>Git и GitHub для версий и публикации, DevTools для проверки и оптимизации. Довожу проект до запуска и проверяю результат.</p>
+            <ul class="skill-card__tags" aria-label="Инструменты — технологии">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>GitHub Pages</li>
+              <li>DevTools</li>
+              <li>Оптимизация</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">03</span><span class="eyebrow__rule" aria-hidden="true"></span>Работы</p>
+            <h2 class="section-title" id="portfolio-title">Здесь появятся<br><span class="text-gradient">мои работы.</span></h2>
+          </div>
+          <p class="section-head__note">Пока это места под кейсы. Никаких выдуманных проектов и отзывов — только реальные работы.</p>
+        </div>
+
+        <div class="projects-grid" data-stagger>
+          <article class="project-card" data-reveal>
+            <div class="project__media">
+              <span class="project__soon"><span aria-hidden="true"></span>Скоро</span>
+              <div class="project__visual project__visual--01" aria-hidden="true">
+                <div class="p-browser">
+                  <div class="p-browser__top"><span class="p-dots"><i></i><i></i><i></i></span><span class="p-address"></span></div>
+                  <div class="p-browser__body">
+                    <div class="p-copy">
+                      <span class="p-kicker"></span>
+                      <span class="p-heading"></span>
+                      <span class="p-heading p-heading--short"></span>
+                      <span class="p-text"></span>
+                      <span class="p-text p-text--short"></span>
+                      <span class="p-cta"></span>
+                    </div>
+                    <span class="p-orb"></span>
+                  </div>
+                </div>
+                <span class="project__ghost-num">01</span>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__topline">
+                <ul class="project__tags" aria-label="Категории проекта">
+                  <li>Landing</li>
+                  <li>Анимации</li>
+                </ul>
+                <span class="project__index" aria-hidden="true">01 / 03</span>
+              </div>
+              <h3>[ПРОЕКТ 01]</h3>
+              <p>[ОПИСАНИЕ]</p>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project__media">
+              <span class="project__soon"><span aria-hidden="true"></span>Скоро</span>
+              <div class="project__visual project__visual--02" aria-hidden="true">
+                <div class="p-device">
+                  <div class="p-device__top"><span></span></div>
+                  <div class="p-device__screen">
+                    <span class="p-device__badge"></span>
+                    <span class="p-device__title"></span>
+                    <span class="p-device__line"></span>
+                    <span class="p-device__line p-device__line--short"></span>
+                    <div class="p-device__cards"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+                <span class="p-side-card"></span>
+                <span class="project__ghost-num">02</span>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__topline">
+                <ul class="project__tags" aria-label="Категории проекта">
+                  <li>Portfolio</li>
+                  <li>Адаптив</li>
+                </ul>
+                <span class="project__index" aria-hidden="true">02 / 03</span>
+              </div>
+              <h3>[ПРОЕКТ 02]</h3>
+              <p>[ОПИСАНИЕ]</p>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project__media">
+              <span class="project__soon"><span aria-hidden="true"></span>Скоро</span>
+              <div class="project__visual project__visual--03" aria-hidden="true">
+                <div class="p-poster">
+                  <span class="p-poster__label"></span>
+                  <span class="p-poster__letter">03</span>
+                  <span class="p-poster__ring p-poster__ring--one"></span>
+                  <span class="p-poster__ring p-poster__ring--two"></span>
+                  <span class="p-poster__bar"></span>
+                  <span class="p-poster__caption"></span>
+                </div>
+                <span class="project__ghost-num">03</span>
+              </div>
+            </div>
+            <div class="project__body">
+              <div class="project__topline">
+                <ul class="project__tags" aria-label="Категории проекта">
+                  <li>Promo</li>
+                  <li>UI</li>
+                </ul>
+                <span class="project__index" aria-hidden="true">03 / 03</span>
+              </div>
+              <h3>[ПРОЕКТ 03]</h3>
+              <p>[ОПИСАНИЕ]</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="portfolio__note" data-reveal>
+          <span class="portfolio__note-icon" aria-hidden="true">
+            <svg class="icon" focusable="false"><use href="#i-sparkles"></use></svg>
+          </span>
+          <p><strong>Портфолио будет пополняться по мере готовности.</strong> Сюда попадут только реальные проекты.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section order" id="order" aria-labelledby="order-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span class="eyebrow__num">04</span><span class="eyebrow__rule" aria-hidden="true"></span>Заказать</p>
+            <h2 class="section-title" id="order-title">От идеи<br><span class="text-gradient">до запуска.</span></h2>
+          </div>
+          <p class="section-head__note">Прозрачный процесс без сюрпризов: от первого сообщения до опубликованного сайта.</p>
+        </div>
+
+        <ol class="steps" data-stagger>
+          <li class="step" data-reveal>
+            <div class="step__top">
+              <span class="step__num">01</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-chat"></use></svg>
+              </span>
+            </div>
+            <h3>Связь</h3>
+            <p>Пишешь в Telegram и коротко рассказываешь об идее. Отвечаю, задаю вопросы и предлагаю следующий шаг.</p>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__top">
+              <span class="step__num">02</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-document"></use></svg>
+              </span>
+            </div>
+            <h3>ТЗ</h3>
+            <p>Собираем структуру, референсы и контент. Фиксируем задачу, объём и план работ — чтобы ожидания совпали с результатом.</p>
+          </li>
+          <li class="step" data-reveal>
+            <div class="step__top">
+              <span class="step__num">03</span>
+              <span class="step__icon" aria-hidden="true">
+                <svg class="icon" focusable="false"><use href="#i-rocket"></use></svg>
+              </span>
+            </div>
+            <h3>Запуск</h3>
+            <p>Дизайн, вёрстка, анимации и тесты на разных экранах. Публикую сайт и передаю всё, что нужно для работы.</p>
+          </li>
+        </ol>
+
+        <div class="order-cta glow-card" data-reveal>
+          <span class="order-cta__decor" aria-hidden="true">&lt;/&gt;</span>
+          <div class="order-cta__main">
+            <p class="order-cta__kicker">Стоимость и сроки</p>
+            <h3>Обсудим детали?</h3>
+            <p class="order-cta__terms">Стоимость — <strong>[ЦЕНА]</strong>. Срок — <strong>[СРОК]</strong>. Точные цифры — после обсуждения ТЗ.</p>
+          </div>
+          <div class="order-cta__action">
+            <a class="btn btn--primary btn--large magnetic" href="https://t.me/Hatte_all" target="_blank" rel="noopener noreferrer" data-telegram data-magnetic>
+              <span>Написать в Telegram</span>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+              <span class="visually-hidden"> (откроется в новой вкладке)</span>
+            </a>
+            <p class="order-cta__hint">Сообщение уже готово: останется добавить идею, сроки и бюджет.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="contacts__glow" aria-hidden="true"></div>
+      <div class="container contacts__inner">
+        <p class="eyebrow eyebrow--center" data-reveal><span class="eyebrow__num">05</span><span class="eyebrow__rule" aria-hidden="true"></span>Контакты</p>
+        <h2 class="contacts__title" id="contacts-title" data-reveal>Есть идея?<br><span class="text-gradient">Давай её соберём.</span></h2>
+        <p class="contacts__lead" data-reveal>Напиши пару слов о задаче. Я задам вопросы, предложу формат и скажу, что можно сделать дальше.</p>
+
+        <div class="contacts__actions" data-reveal>
+          <a class="btn btn--primary btn--large magnetic" href="https://t.me/Hatte_all" target="_blank" rel="noopener noreferrer" data-telegram data-magnetic>
+            <span>Написать в Telegram</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg>
+            <span class="visually-hidden"> (откроется в новой вкладке)</span>
+          </a>
+          <a class="btn btn--quiet" href="#home">
+            <span>Наверх</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg>
+          </a>
+        </div>
+
+        <div class="contacts__meta" data-reveal>
+          <span class="status-badge status-badge--small"><span class="status-badge__dot" aria-hidden="true"></span>Открыт к первым заказам</span>
+          <span class="contacts__handle">Telegram · @Hatte_all</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="brand brand--footer" href="#home" aria-label="(((( — вернуться на главную">
+        <span class="brand__bracket" aria-hidden="true">&lt;</span><span class="brand__name">((((</span><span class="brand__bracket" aria-hidden="true">/&gt;</span>
+      </a>
+      <p class="site-footer__copy">&copy; <span id="year">2026</span> (((( <span class="site-footer__dot" aria-hidden="true">·</span> HTML, CSS, JavaScript</p>
+    </div>
+  </footer>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__ring"></span>
+  </div>
+
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('js');document.documentElement.classList.add('no-js');"></script>
+</body>
+</html>
